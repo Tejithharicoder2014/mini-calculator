@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Calculator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#dbeafe,#ffffff);
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    color:#222;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.calculator, .info-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.calculator{
+    width:320px;
+}
+
+input{
+    width:95%;
+    height:55px;
+    font-size:28px;
+    text-align:right;
+    border-radius:12px;
+    border:2px solid #ddd;
+    margin-bottom:15px;
+    padding-right:10px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    height:60px;
+    font-size:24px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.num{
+    background:#f3f4f6;
+}
+
+.operator{
+    background:#22c55e;
+    color:white;
+}
+
+.equal{
+    background:#2563eb;
+    color:white;
+}
+
+.clear{
+    background:#ef4444;
+    color:white;
+}
+
+.info-box{
+    width:360px;
+    text-align:left;
+}
+
+.info-box h2{
+    text-align:center;
+}
+
+.trick{
+    background:#f8fafc;
+    padding:12px;
+    border-radius:12px;
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧮 Mini Calculator + Math Magic Tricks</h1>
+
+<div class="container">
+
+    <!-- Calculator -->
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+
+        <div class="buttons">
+            <button class="num" onclick="appendValue('7')">7</button>
+            <button class="num" onclick="appendValue('8')">8</button>
+            <button class="num" onclick="appendValue('9')">9</button>
+            <button class="operator" onclick="appendValue('/')">÷</button>
+
+            <button class="num" onclick="appendValue('4')">4</button>
+            <button class="num" onclick="appendValue('5')">5</button>
+            <button class="num" onclick="appendValue('6')">6</button>
+            <button class="operator" onclick="appendValue('*')">×</button>
+
+            <button class="num" onclick="appendValue('1')">1</button>
+            <button class="num" onclick="appendValue('2')">2</button>
+            <button class="num" onclick="appendValue('3')">3</button>
+            <button class="operator" onclick="appendValue('-')">−</button>
+
+            <button class="num" onclick="appendValue('0')">0</button>
+            <button class="num" onclick="appendValue('.')">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+            <button class="operator" onclick="appendValue('+')">+</button>
+
+            <button class="clear" onclick="clearDisplay()" style="grid-column: span 4;">
+                Clear
+            </button>
+        </div>
+    </div>
+
+    <!-- Math Magic Tricks -->
+    <div class="info-box">
+        <h2>✨ Number Magic Tricks</h2>
+
+        <div class="trick">
+            <b>Mind Reading Trick</b><br>
+            Think of a number → ×2 → +8 → ÷2 → − original number = <b>4</b> 😲
+        </div>
+
+        <div class="trick">
+            <b>Always Ends in 1089</b><br>
+            Choose a 3-digit number → reverse it → subtract → reverse again → add them.<br>
+            Result = <b>1089</b> 🤯
+        </div>
+
+        <div class="trick">
+            <b>Multiply by 11 Magic</b><br>
+            Example: 32 × 11 = 352
+        </div>
+
+        <div class="trick">
+            <b>Pick a Number Trick</b><br>
+            Pick any number → ×3 → +6 → ÷3 → − original number = <b>2</b>
+        </div>
+
+        <h2>⌨️ Keyboard Controls</h2>
+
+        <div class="trick">
+            <b>Number pad works</b> ✅<br>
+            You can type using keyboard or NumPad.
+        </div>
+
+        <div class="trick">
+            <b>Enter → Calculate</b> ✅<br>
+            Press Enter to calculate answer.
+        </div>
+
+        <div class="trick">
+            <b>Backspace → Delete</b> ✅<br>
+            Deletes the last typed number.
+        </div>
+
+        <div class="trick">
+            <b>Esc → Clear</b> ✅<br>
+            Clears the calculator instantly.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function appendValue(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }
+    catch{
+        display.value = "Error";
+    }
+}
+
+// Keyboard + NumPad support
+document.addEventListener("keydown", function(event){
+
+    const key = event.key;
+
+    if("0123456789+-*/.".includes(key)){
+        display.value += key;
+    }
+
+    else if(key === "Enter"){
+        calculate();
+    }
+
+    else if(key === "Backspace"){
+        display.value = display.value.slice(0,-1);
+    }
+
+    else if(key === "Escape"){
+        clearDisplay();
+    }
+});
+</script>
+
+</body>
+</html>
